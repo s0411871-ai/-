@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 測驗</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        h2 {
+            border-bottom: 2px solid #a8dadc;
+            padding-bottom: 10px;
+            margin-top: 30px;
+        }
+        .question-section {
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .question {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #444;
+        }
+        .options label {
+            display: inline-block;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        .options input[type="radio"] {
+            margin-right: 5px;
+        }
+        .score-display {
+            font-size: 1.2em;
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #e6f7ff;
+            border-left: 5px solid #3498db;
+        }
+        .result-section {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: #e8f8f5;
+            border: 1px solid #1abc9c;
+            border-radius: 8px;
+        }
+        #results {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #28a745;
+            font-weight: bold;
+        }
+        .result-explanation {
+            margin-top: 20px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <h1>MBTI 簡易測驗</h1>
+    <p style="text-align: center; font-size: 1.1em; color: #555;">請依直覺回答每題。</p>
+    <p style="text-align: center; font-size: 1.1em; color: #555;">每題 1–5 分，1 = 非常不同意，5 = 非常同意。</p>
+
+    <form id="mbtiForm">
+        <div class="question-section">
+            <h2>🔹 外向（E） vs. 內向（I）</h2>
+            <div class="question">1. 我在熱鬧的聚會或活動中會感到充滿能量。</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="1" required> 1</label>
+                <label><input type="radio" name="q1" value="2"> 2</label>
+                <label><input type="radio" name="q1" value="3"> 3</label>
+                <label><input type="radio" name="q1" value="4"> 4</label>
+                <label><input type="radio" name="q1" value="5"> 5</label>
+            </div>
+
+            <div class="question">2. 比起一個人的時間，我更喜歡和人群在一起。</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="1" required> 1</label>
+                <label><input type="radio" name="q2" value="2"> 2</label>
+                <label><input type="radio" name="q2" value="3"> 3</label>
+                <label><input type="radio" name="q2" value="4"> 4</label>
+                <label><input type="radio" name="q2" value="5"> 5</label>
+            </div>
+        </div>
+
+        <div class="question-section">
+            <h2>🔹 思考（T） vs. 情感（F）</h2>
+            <div class="question">3. 我做決定時，多半依靠邏輯與客觀分析，而不是情緒。</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="1" required> 1</label>
+                <label><input type="radio" name="q3" value="2"> 2</label>
+                <label><input type="radio" name="q3" value="3"> 3</label>
+                <label><input type="radio" name="q3" value="4"> 4</label>
+                <label><input type="radio" name="q3" value="5"> 5</label>
+            </div>
+
+            <div class="question">4. 別人的感受對我來說，比「事情的對錯」更重要。<span style="font-size:0.9em; color:#777;">（反向題：不同意＝偏T，同意＝偏F）</span></div>
+            <div class="options">
+                <label><input type="radio" name="q4" value="1" required> 1</label>
+                <label><input type="radio" name="q4" value="2"> 2</label>
+                <label><input type="radio" name="q4" value="3"> 3</label>
+                <label><input type="radio" name="q4" value="4"> 4</label>
+                <label><input type="radio" name="q4" value="5"> 5</label>
+            </div>
+        </div>
+
+        <div class="question-section">
+            <h2>🔹 計劃（J） vs. 彈性（P）</h2>
+            <div class="question">5. 我喜歡事先規劃，並依照計畫執行。</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="1" required> 1</label>
+                <label><input type="radio" name="q5" value="2"> 2</label>
+                <label><input type="radio" name="q5" value="3"> 3</label>
+                <label><input type="radio" name="q5" value="4"> 4</label>
+                <label><input type="radio" name="q5" value="5"> 5</label>
+            </div>
+
+            <div class="question">6. 我通常能很自在地S面對突如其來的改變。<span style="font-size:0.9em; color:#777;">（反向題：不同意＝偏J，同意＝偏P）</span></div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="1" required> 1</label>
+                <label><input type="radio" name="q6" value="2"> 2</label>
+                <label><input type="radio" name="q6" value="3"> 3</label>
+                <label><input type="radio" name="q6" value="4"> 4</label>
+                <label><input type="radio" name="q6" value="5"> 5</label>
+            </div>
+        </div>
+
+        <div class="question-section">
+            <h2>🔹 感覺（S） vs. 直覺（N）</h2>
+            <div class="question">7. 我傾向專注於當下的細節，而不是未來的可能性。</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="1" required> 1</label>
+                <label><input type="radio" name="q7" value="2"> 2</label>
+                <label><input type="radio" name="q7" value="3"> 3</label>
+                <label><input type="radio" name="q7" value="4"> 4</label>
+                <label><input type="radio" name="q7" value="5"> 5</label>
+            </div>
+
+            <div class="question">8. 我常常憑直覺或靈感去判斷事情，而不是依靠已知資料。</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="1" required> 1</label>
+                <label><input type="radio" name="q8" value="2"> 2</label>
+                <label><input type="radio" name="q8" value="3"> 3</label>
+                <label><input type="radio" name="q8" value="4"> 4</label>
+                <label><input type="radio" name="q8" value="5"> 5</label>
+            </div>
+        </div>
+
+        <button type="submit">計算我的 MBTI 類型</button>
+    </form>
+
+    <div class="result-section">
+        <h2>測驗結果</h2>
+        <div id="results">請完成測驗以查看結果。</div>
+        <div class="result-explanation">
+            <h3>結果解讀說明：</h3>
+            <ul>
+                <li>每個向度總分範圍：2–10。</li>
+                <li>6 分以上 → 偏向該特質。</li>
+                <li>5 分 → 屬於中間型（可能在不同情境下切換）。</li>
+            </ul>
+            <p><strong>範例類型：</strong></p>
+            <ul>
+                <li><strong>E-T-J-S：</strong> 實際、規劃能力強的行動派。</li>
+                <li><strong>I-N-F-P：</strong> 內省、重視價值與理想的夢想家。</li>
+                <li><strong>E-N-T-P：</strong> 好奇、靈活、善於辯論的探索型。</li>
+                <li><strong>I-S-F-J：</strong> 穩定、重情感，善於照顧他人的守護型。</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 MBTI 簡易測驗. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('mbtiForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單的默認提交行為
+
+            let q1 = parseInt(document.querySelector('input[name="q1"]:checked').value);
+            let q2 = parseInt(document.querySelector('input[name="q2"]:checked').value);
+            let q3 = parseInt(document.querySelector('input[name="q3"]:checked').value);
+            let q4 = parseInt(document.querySelector('input[name="q4"]:checked').value);
+            let q5 = parseInt(document.querySelector('input[name="q5"]:checked').value);
+            let q6 = parseInt(document.querySelector('input[name="q6"]:checked').value);
+            let q7 = parseInt(document.querySelector('input[name="q7"]:checked').value);
+            let q8 = parseInt(document.querySelector('input[name="q8"]:checked').value);
+
+            // 計算各向度分數
+            let scoreEI = q1 + q2; // E越高，I越低
+            let scoreTF = q3 + (6 - q4); // Q4反向計分 (6-Q4)
+            let scoreJP = q5 + (6 - q6); // Q6反向計分 (6-Q6)
+            let scoreSN = q7 + q8; // S越高，N越高 (這裡根據題目，Q7是S導向，Q8是N導向)
+            // 重新檢視：感覺（S） vs. 直覺（N） 題目描述
+            // 我傾向專注於當下的細節 (Q7) --> 高分偏S
+            // 我常常憑直覺或靈感 (Q8) --> 高分偏N
+            // 所以 scoreSN 應該是 Q7 (S) 的分數和 Q8 (N) 的分數分別計算
+            // 修正計分邏輯，讓它更清晰地對應到 S 和 N
+            let scoreS = q7;
+            let scoreN = q8;
+
+
+            // 判斷 MBTI 字母
+            let typeEorI = scoreEI >= 6 ? 'E' : (scoreEI <= 4 ? 'I' : 'X'); // 4分以下偏I
+            if (scoreEI === 5) typeEorI = '中間型(EI)';
+
+            let typeTorF = scoreTF >= 6 ? 'T' : (scoreTF <= 4 ? 'F' : 'X'); // 4分以下偏F
+            if (scoreTF === 5) typeTorF = '中間型(TF)';
+
+            let typeJorP = scoreJP >= 6 ? 'J' : (scoreJP <= 4 ? 'P' : 'X'); // 4分以下偏P
+            if (scoreJP === 5) typeJorP = '中間型(JP)';
+
+            // 修正 S/N 判斷
+            // 根據您的計分方式：
+            // 感覺（S）vs. 直覺（N）
+            // 題 7（高＝S）+ 題 8（高＝N）。
+            // 這表示要判斷是偏S還是偏N，需要看哪個分數更高。
+            // 我們可以比較 Q7 和 Q8 的分數來判斷偏向。
+            let typeSorN;
+            if (q7 > q8) {
+                typeSorN = 'S';
+            } else if (q8 > q7) {
+                typeSorN = 'N';
+            } else {
+                typeSorN = '中間型(SN)';
+            }
+            // 考慮總分的概念，您原始的計分說明是：題 7（高＝S）+ 題 8（高＝N）。
+            // 這暗示了一個總分，然後看哪個向度更高。
+            // 讓我們假設一個加權或比較邏輯：如果 7+8 總分代表S/N傾向
+            // 更合理的做法是，如果Q7分數高，傾向S，如果Q8分數高，傾向N。
+            // 按照您的描述，題 7（高＝S）+ 題 8（高＝N）。
+            // 我們可以簡化為：如果 Q7 很高，偏 S。如果 Q8 很高，偏 N。
+            // 因為單獨的 Q7/Q8 分數範圍是 1-5，總分是 2-10。
+            // 如果我們將 Q7 視為 S 分數，Q8 視為 N 分數
+            // 判斷哪個更強烈
+            if (q7 >= q8 && q7 >= 4) { // 如果Q7顯著高於Q8且分數較高，偏S
+                typeSorN = 'S';
+            } else if (q8 > q7 && q8 >= 4) { // 如果Q8顯著高於Q7且分數較高，偏N
+                typeSorN = 'N';
+            } else { // 兩者差不多或者分數都不高
+                typeSorN = '中間型(SN)';
+            }
+
+
+            document.getElementById('results').innerHTML = `
+                <p><strong>外向（E） vs. 內向（I）：</strong> 總分 ${scoreEI}  -> 你的傾向是：<strong>${typeEorI}</strong></p>
+                <p><strong>思考（T） vs. 情感（F）：</strong> 總分 ${scoreTF}  -> 你的傾向是：<strong>${typeTorF}</strong></p>
+                <p><strong>計劃（J） vs. 彈性（P）：</strong> 總分 ${scoreJP}  -> 你的傾向是：<strong>${typeJorP}</strong></p>
+                <p><strong>感覺（S） vs. 直覺（N）：</strong> 根據你的回答，你更傾向：<strong>${typeSorN}</strong></p>
+                <p><strong>綜合你的傾向，你的 MBTI 類型可能是：${typeEorI}-${typeSorN}-${typeTorF}-${typeJorP}</strong></p>
+                <p style="font-size:0.9em; color:#777;">（注意：此為簡化版測驗，結果僅供參考。）</p>
+            `;
+        });
+    </script>
+</body>
+</html>
